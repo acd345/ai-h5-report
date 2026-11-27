@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AI虚拟人走进商业推广，真实边界在哪里？</title>
+<meta name="theme-color" content="#e6f0e8">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI虚拟人走进商业推广，真实边界在哪里？">
+<meta property="og:description" content="从方桃子美瞳广告被罚，到段宴“同款”手链风波——两起案例辨析虚拟人物商业化的合规边界，附“你能分辨吗”互动测试。">
+<meta property="og:image" content="assets/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="assets/cover.jpg">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f7f6f0;
+    --paper-2:#f1f5ef;
+    --card:#ffffff;
+    --ink:#2f3a35;
+    --ink-soft:#55615a;
+    --muted:#98a29a;
+    --line:#e4e9df;
+    --line-soft:#eef1ea;
+    --green:#6f9b7d;
+    --green-soft:#eaf2ec;
+    --peach:#df9a83;
+    --peach-soft:#fbeee9;
+    --gold:#c9a86a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:#eceee7;
+    color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.78;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;
+    box-shadow:0 0 40px rgba(90,110,90,.10);position:relative;}
+
+  /* ===== 通用排版 ===== */
+  section{padding:0 22px;}
+  .serif{font-family:"Noto Serif SC",Songti SC,SimSun,serif;}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--green);font-weight:700;text-transform:uppercase;}
+  .muted{color:var(--muted);}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.on{opacity:1;transform:none;}
+
+  /* ===== 封面 ===== */
+  .cover{padding:0;position:relative;overflow:hidden;
+    background:linear-gradient(165deg,#e6f0e8 0%,#f6f2e8 62%,#fbeee9 100%);color:var(--ink);}
+  .cover::before{content:"";position:absolute;top:-70px;right:-60px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(111,155,125,.16),transparent 70%);}
+  .cover::after{content:"";position:absolute;bottom:-50px;left:-50px;width:180px;height:180px;border-radius:50%;
+    background:radial-gradient(circle,rgba(223,154,131,.16),transparent 70%);}
+  .cover-inner{padding:60px 26px 42px;position:relative;z-index:1;}
+  .cover .kicker{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.3em;color:var(--green);}
+  .cover .kicker::before{content:"";width:26px;height:1px;background:var(--peach);}
+  .cover h1{font-size:30px;line-height:1.45;font-weight:700;margin:22px 0 16px;letter-spacing:.02em;}
+  .cover h1 em{font-style:normal;color:var(--peach);}
+  .cover .sub{font-size:14.5px;color:var(--ink-soft);line-height:1.9;border-left:2px solid var(--peach);padding-left:14px;}
+  .cover-rule{height:12px;background:repeating-linear-gradient(90deg,var(--green-soft) 0 14px,transparent 14px 28px);}
+
+  /* ===== 引子 ===== */
+  .lead{padding:38px 22px 10px;}
+  .lead p{font-size:15.5px;color:var(--ink-soft);margin-bottom:16px;}
+  .lead .q{font-family:"Noto Serif SC",serif;font-size:18px;color:var(--ink);font-weight:600;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:22px 0;}
+
+  /* ===== 章节条漫面板 ===== */
+  .chapter{padding:34px 0 8px;}
+  .chap-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;}
+  .chap-num{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:900;color:var(--line);line-height:1;}
+  .chap-head h2{font-size:21px;font-weight:700;line-height:1.4;}
+  .chap-head .tag{display:inline-block;font-size:11px;color:var(--green);background:var(--green-soft);
+    padding:3px 12px;border-radius:20px;margin-bottom:6px;letter-spacing:.12em;}
+
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:16px 0;
+    box-shadow:0 6px 20px rgba(90,110,90,.07);}
+  .panel img{width:100%;display:block;}
+  .panel .cap{padding:12px 16px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);}
+  .panel-body{padding:18px 18px 6px;}
+  .panel-body p{font-size:14.5px;color:var(--ink-soft);margin-bottom:12px;}
+  .panel-body p b{color:var(--ink);}
+
+  .quote-strip{background:var(--green-soft);border-left:3px solid var(--green);padding:14px 16px;margin:14px 0;
+    font-size:14px;color:var(--green);border-radius:0 12px 12px 0;}
+  .quote-strip.red{background:var(--peach-soft);border-left-color:var(--peach);color:var(--peach);}
+
+  /* 数据卡 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;
+    box-shadow:0 4px 14px rgba(90,110,90,.06);}
+  .stat .num{font-family:"Noto Serif SC",serif;font-size:26px;font-weight:900;color:var(--green);}
+  .stat .num.small{font-size:19px;line-height:1.5;}
+  .stat .lab{font-size:12.5px;color:var(--muted);margin-top:4px;}
+
+  /* 时间线 */
+  .timeline{margin:16px 0;padding-left:6px;}
+  .tl-item{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line-soft);}
+  .tl-item:last-child{border-bottom:none;}
+  .tl-date{flex:0 0 74px;font-size:12.5px;color:var(--gold);font-weight:700;padding-top:2px;}
+  .tl-text{font-size:13.5px;color:var(--ink-soft);}
+
+  /* 对比双栏 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+  .vs-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;}
+  .vs-card h4{font-size:13.5px;margin-bottom:8px;}
+  .vs-card p{font-size:12.5px;color:var(--muted);line-height:1.7;}
+  .vs-card.a h4{color:var(--peach);}
+  .vs-card.b h4{color:var(--green);}
+
+  /* 辨析三点 */
+  .points{margin:16px 0;}
+  .point{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line-soft);}
+  .point:last-child{border-bottom:none;}
+  .point .idx{flex:0 0 34px;height:34px;border:1px solid var(--green);color:var(--green);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-family:"Noto Serif SC",serif;font-weight:700;font-size:15px;}
+  .point h4{font-size:15px;margin-bottom:6px;}
+  .point p{font-size:13.5px;color:var(--ink-soft);}
+
+  /* 法规 */
+  .law{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;}
+  .law h4{font-size:14px;color:var(--green);margin-bottom:10px;letter-spacing:.04em;}
+  .law-item{font-size:13px;color:var(--ink-soft);padding:8px 0;border-top:1px dashed var(--line-soft);}
+  .law-item:first-of-type{border-top:none;}
+  .law-item b{color:var(--ink);}
+
+  /* ===== 互动测试 ===== */
+  .quiz-section{padding:40px 0 30px;background:var(--paper-2);border-top:1px solid var(--line);margin-top:30px;}
+  .quiz-head{text-align:center;padding:0 22px;}
+  .quiz-head .eyebrow{color:var(--peach);}
+  .quiz-head h2{font-family:"Noto Serif SC",serif;font-size:25px;font-weight:700;margin:10px 0 12px;}
+  .quiz-head p{font-size:13.5px;color:var(--muted);max-width:340px;margin:0 auto;}
+
+  .quiz-card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:18px 22px;overflow:hidden;
+    box-shadow:0 6px 20px rgba(90,110,90,.07);}
+  .quiz-card img{width:100%;display:block;}
+  .quiz-card .qc-body{padding:16px;}
+  .qc-q{font-size:14.5px;font-weight:700;margin-bottom:4px;}
+  .qc-desc{font-size:12.5px;color:var(--muted);margin-bottom:14px;}
+  .qc-opts{display:flex;gap:10px;}
+  .qc-opt{flex:1;padding:11px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:13px;
+    color:var(--ink-soft);cursor:pointer;text-align:center;transition:all .2s;}
+  .qc-opt:hover{border-color:var(--green);}
+  .qc-opt.sel{background:var(--green);border-color:var(--green);color:#fff;}
+  .qc-answer{display:none;margin-top:14px;padding:13px 14px;border-radius:12px;font-size:13px;line-height:1.7;}
+  .qc-answer.show{display:block;}
+  .qc-answer.ok{background:var(--green-soft);border-left:3px solid var(--green);}
+  .qc-answer.no{background:var(--peach-soft);border-left:3px solid var(--peach);}
+  .qc-answer .tagline{font-weight:700;margin-bottom:4px;}
+
+  .quiz-submit{display:block;margin:24px auto 0;padding:14px 34px;background:var(--green);color:#fff;
+    border:none;border-radius:24px;font-size:15px;letter-spacing:.15em;cursor:pointer;font-family:inherit;}
+  .quiz-submit:disabled{background:#c9d2c6;cursor:not-allowed;}
+  .quiz-result{margin:22px 22px 0;display:none;}
+  .quiz-result.show{display:block;}
+  .result-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;
+    box-shadow:0 6px 20px rgba(90,110,90,.07);}
+  .result-box .score{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:900;color:var(--green);}
+  .result-box .score-lab{font-size:13px;color:var(--muted);margin:6px 0 16px;}
+  .result-list{text-align:left;}
+  .result-item{display:flex;gap:12px;padding:12px 0;border-top:1px dashed var(--line-soft);}
+  .result-item:first-child{border-top:none;}
+  .badge{flex:0 0 52px;height:24px;border-radius:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;}
+  .badge.ai{background:var(--green-soft);color:var(--green);}
+  .badge.real{background:var(--peach-soft);color:var(--peach);}
+  .result-item .rt{font-size:13px;color:var(--ink-soft);}
+  .result-item .rt b{color:var(--ink);}
+
+  /* 结尾 */
+  .ending{padding:44px 22px 60px;text-align:center;}
+  .ending .line{width:40px;height:1px;background:var(--gold);margin:0 auto 22px;}
+  .ending blockquote{font-family:"Noto Serif SC",serif;font-size:20px;font-weight:700;line-height:1.9;max-width:340px;margin:0 auto;}
+  .ending .foot{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.9;}
+
+  /* 页脚 */
+  footer{padding:22px;background:#3f5c4a;color:#cdd9d0;font-size:11.5px;text-align:center;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 封面 ===== -->
+  <header class="cover">
+    <div class="cover-inner">
+      <div class="kicker">融媒体新闻案例 · AI 商业观察</div>
+      <h1>AI虚拟人走进商业推广，<br>真实边界<em>在哪里？</em></h1>
+      <p class="sub">从方桃子美瞳广告被罚，到段宴“同款”手链风波——当虚拟角色开始带货，消费者看到的究竟是创作、合作，还是被包装过的营销表达？</p>
+    </div>
+    <div class="cover-rule"></div>
+  </header>
+
+  <!-- ===== 引子 ===== -->
+  <section class="lead reveal">
+    <p>一个没有真实眼睛的虚拟人物，在广告里说自己“戴了一天美瞳，感觉很舒服”；一张由 AI 合成的图片，让一款并非剧中道具的手链被贴上“AI男主同款”的标签，吸引消费者下单。</p>
+    <p>AI虚拟人物正从短剧中的故事角色，走向商业推广场景。它们可以拥有独立账号、积累粉丝，也可以参与品牌营销、带动商品销售。</p>
+    <p class="q">当虚拟人物与商品建立联系，你看到的是角色创作、真实的商业合作，还是经过包装的营销表达？</p>
+  </section>
+
+  <!-- ===== 案例一 ===== -->
+  <section class="chapter reveal">
+    <div class="chap-head">
+      <div class="chap-num">01</div>
+      <div>
+        <span class="tag">案例一 · 美瞳广告</span>
+        <h2>从短剧角色到广告主角，方桃子为何被罚？</h2>
+      </div>
+    </div>
+
+    <div class="panel">
+      <img src="assets/fangtaozi-face.jpg" alt="AI虚拟人物方桃子形象">
+      <div class="cap">AI短剧《被裁掉的女孩》虚拟女主角“方桃子”形象（资料图）</div>
+    </div>
+
+    <div class="panel-body">
+      <p>2026年，AI短剧《被裁掉的女孩》中的虚拟女主角<b>方桃子</b>受到关注。随着剧集传播，运营团队为其开设独立账号，发布生活化内容，并尝试商业合作，账号关注度与广告报价随之提高。</p>
+      <p>2026年8月初，方桃子发布一则美瞳产品广告。视频中，她以第一人称介绍产品，称“<b>我的美瞳戴了一天，都很舒服</b>”，还表示产品采用“高光定轴”，可以放心眨眼。</p>
+      <div class="quote-strip">争议焦点：方桃子由 AI 技术生成，<b>并没有真实佩戴美瞳的经历</b>，却在广告中讲述了具体的使用感受。这种表达是否有事实依据？</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num">68288<span style="font-size:13px;">元</span></div>
+        <div class="lab">行政处罚罚款金额</div>
+      </div>
+      <div class="stat">
+        <div class="num small">2026.11.13</div>
+        <div class="lab">番禺区市场监督管理局作出处罚</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">调查认定</div>
+          <div class="tl-text">运营主体受广告主委托，在方桃子账号发布“NUTNUTLOOK坚果力”美瞳广告；监管部门认定相关广告<b>虚构使用产品效果，构成虚假广告</b>。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">违规性质</div>
+          <div class="tl-text">涉事产品属于<b>医疗器械</b>，广告发布前还涉及相应的审查要求；该广告未经审查即发布。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">处罚结果</div>
+          <div class="tl-text">责令立即停止发布相关医疗器械及虚假广告，并处罚款 68288 元。据央视网 11 月 24 日报道。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <img src="assets/fangtaozi-graphic.jpg" alt="虚拟人物代言美瞳合规盲区新闻图">
+      <div class="cap">议题示意：虚拟人物代言医疗属性商品，合规审查不能留白</div>
+    </div>
+
+    <div class="panel-body">
+      <div class="quote-strip red">问题并不在于虚拟人物能不能出现在广告中，而在于<b>广告内容是否真实</b>。</div>
+      <p>虚拟人物可以通过技术手段呈现表情、动作和语言，但并不具备真实的身体感受。当广告直接使用“我戴了一天”“我觉得很舒服”等表达时，消费者接收到的已不只是产品介绍，而是一种类似真实使用者的体验证明；如果这种体验没有事实依据，就可能使消费者对商品形成错误认识。</p>
+    </div>
+  </section>
+
+  <!-- ===== 案例二 ===== -->
+  <section class="chapter reveal">
+    <div class="chap-head">
+      <div class="chap-num">02</div>
+      <div>
+        <span class="tag">案例二 · “同款”手链</span>
+        <h2>从角色热度到商品销售，段宴手链风波</h2>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <p>方桃子并非个例。随着 AI 短剧、AI 漫剧发展，一些虚拟人物拥有了超出原作品的关注度。《予你深情侵入余生》男主角<b>段宴</b>就是一个例子：剧集传播让他形成独立的角色影响力，围绕角色出现了七夕营销、相关商品推广等商业活动，他也曾以“AI挚友”的形式进入品牌推广场景。</p>
+      <p>与真人艺人相比，虚拟人物形象可控、内容制作灵活，可反复用于不同场景。但新的问题随之而来：<b>消费者对角色的喜爱，是否会被商家转化为对商品的信任？</b></p>
+    </div>
+
+    <div class="panel">
+      <img src="assets/duanyan-car.jpg" alt="车内赠送手链的AI合成画面">
+      <div class="cap">电商宣传中大量使用的“段宴车内送女主手链”画面（资料图）</div>
+    </div>
+
+    <div class="panel-body">
+      <p>2026年七夕前夕，一款标注“段宴同款”的手链在电商平台销售<b>超过 1 万件</b>，按报道中的最低售价估算，<b>销售额超过 100 万元</b>。上述车内赠手链画面被大量用于商品宣传，消费者很容易将其理解为剧中真实出现过的情节。</p>
+      <div class="quote-strip">《北京日报》记者调查发现：这张图片并非剧集官方素材，而是商家使用 <b>AI 生成的合成图片</b>；核对剧集五季 335 集内容，也没有找到相关情节。</div>
+      <p>剧集出品方深圳不鸣文化科技有限公司回应称：相关手链商品<b>没有获得剧方授权</b>，图片也不能作为官方剧情或品牌合作的依据。</p>
+    </div>
+
+    <div class="panel">
+      <img src="assets/bracelet-shop.jpg" alt="段宴同款手链电商商品页">
+      <div class="cap">电商平台“同款限定”手链商品页（资料图）</div>
+    </div>
+
+    <div class="vs">
+      <div class="vs-card a">
+        <h4>方桃子案</h4>
+        <p>虚拟人物直接讲述没有真实体验依据的商品感受，问题出在<b>体验陈述失实</b>。</p>
+      </div>
+      <div class="vs-card b">
+        <h4>段宴手链案</h4>
+        <p>商家利用角色热度、AI 合成画面和“同款”标签，建立<b>未经授权的商品关联</b>。</p>
+      </div>
+    </div>
+
+    <div class="panel-body">
+      <p>两起事件共同说明：AI虚拟人物的商业化，不仅涉及广告内容本身，也涉及<b>人物形象、剧情信息与商品之间的真实关系</b>。</p>
+    </div>
+  </section>
+
+  <!-- ===== 如何判断 ===== -->
+  <section class="chapter reveal">
+    <div class="chap-head">
+      <div class="chap-num">03</div>
+      <div>
+        <span class="tag">辨析 · 消费者视角</span>
+        <h2>当虚拟人物开始推荐商品，如何判断？</h2>
+      </div>
+    </div>
+
+    <div class="points">
+      <div class="point">
+        <div class="idx">一</div>
+        <div>
+          <h4>第一人称表达，容易模糊体验与创作的界限</h4>
+          <p>普通剧情中，虚拟人物按设定表达情绪、感受和观点，属于内容创作；但同样的表达进入商业广告，尤其涉及商品使用效果时，就需要有相应的事实依据。</p>
+        </div>
+      </div>
+      <div class="point">
+        <div class="idx">二</div>
+        <div>
+          <h4>角色与商品的关系，可能被营销重新包装</h4>
+          <p>商家用 AI 合成画面营造角色赠礼场景，再贴上“同款”标签。消费者买下的可能不只是手链，还有对角色和剧情的喜爱；当商品与角色的关联并不真实，营销就容易造成误导。</p>
+        </div>
+      </div>
+      <div class="point">
+        <div class="idx">三</div>
+        <div>
+          <h4>AI 生成标识，解决不了所有真实性问题</h4>
+          <p>即使知道人物是 AI 生成的，也未必能判断其中的商品信息、使用体验和合作关系是否真实。标识解决的是“内容来源识别”，而不是对广告内容真实性的全部证明。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 法规依据 ===== -->
+  <section class="chapter reveal">
+    <div class="chap-head">
+      <div class="chap-num">04</div>
+      <div>
+        <span class="tag">规则 · 法律依据</span>
+        <h2>虚拟人物可以参与广告，但真实性不能打折</h2>
+      </div>
+    </div>
+
+    <div class="law">
+      <h4>《中华人民共和国广告法》</h4>
+      <div class="law-item"><b>第三条：</b>广告应当真实、合法。</div>
+      <div class="law-item"><b>第四条：</b>广告不得含有虚假或者引人误解的内容，不得欺骗、误导消费者。</div>
+      <div class="law-item"><b>第二十八条：</b>虚构商品使用效果等情形，列入虚假广告的认定范围。</div>
+      <div class="law-item"><b>第四十六条：</b>医疗器械广告发布前应当由有关部门进行审查，未经审查不得发布。</div>
+    </div>
+
+    <div class="law">
+      <h4>《人工智能生成合成内容标识办法》</h4>
+      <div class="law-item">2025年9月1日起施行，对 AI 生成合成内容的显式标识、隐式标识，以及传播服务提供者和用户的相关责任作出规定。</div>
+      <div class="law-item">标明内容由 AI 生成，可以帮助识别来源，却<b>不能代替广告主对商品信息真实性的责任</b>，也不能让虚构的使用体验变得合理。</div>
+    </div>
+
+    <div class="panel-body">
+      <p>对商家：使用虚拟人物推广，需确保广告内容有事实依据，不能借助 AI 形象模糊商品信息和合作关系；对平台：需按规定履行内容标识和广告管理责任；对消费者：留意广告中的商品信息、授权关系和实际使用依据。</p>
+    </div>
+  </section>
+
+  <!-- ===== 互动测试 ===== -->
+  <section class="quiz-section" id="quiz">
+    <div class="quiz-head reveal">
+      <div class="eyebrow">互动测试</div>
+      <h2>你能分辨吗？</h2>
+      <p>以下为公开报道中可核实的虚拟数字人品牌合作案例。先凭观感判断图中合作方是否为 AI 虚拟数字人，完成后查看身份揭晓。</p>
+    </div>
+
+    <!-- 卡片 1 -->
+    <div class="quiz-card reveal" data-card="1">
+      <img src="assets/quiz-axi.jpg" alt="卡片一 阿喜 花点时间海报">
+      <div class="qc-body">
+        <div class="qc-q">卡片一：花点时间官宣的“虚拟代言人”</div>
+        <div class="qc-desc">海报中的短发女性手持花束，画面标注“虚拟代言人 阿喜 ANGIE”。你判断她是？</div>
+        <div class="qc-opts">
+          <button class="qc-opt" data-val="ai">AI 虚拟数字人</button>
+          <button class="qc-opt" data-val="real">真人艺人</button>
+        </div>
+        <div class="qc-answer"></div>
+      </div>
+    </div>
+
+    <!-- 卡片 2 -->
+    <div class="quiz-card reveal" data-card="2">
+      <img src="assets/quiz-ayayi.jpg" alt="卡片二 AYAYI moody 联名海报">
+      <div class="qc-body">
+        <div class="qc-q">卡片二：彩瞳联名海报中的出镜者</div>
+        <div class="qc-desc">银短发形象出现在 moody“超瞳系列”联名海报中，风格精致超写实。你判断她是？</div>
+        <div class="qc-opts">
+          <button class="qc-opt" data-val="ai">AI 虚拟数字人</button>
+          <button class="qc-opt" data-val="real">真人艺人</button>
+        </div>
+        <div class="qc-answer"></div>
+      </div>
+    </div>
+
+    <!-- 卡片 3 -->
+    <div class="quiz-card reveal" data-card="3">
+      <img src="assets/quiz-ava.jpg" alt="卡片三 京东数字人 Ava 联想拯救者海报">
+      <div class="qc-body">
+        <div class="qc-q">卡片三：电竞品牌联动海报中的角色</div>
+        <div class="qc-desc">海报标注 JoyAI 与拯救者 LEGION，女性角色手持笔记本出现在游戏化场景中。你判断她是？</div>
+        <div class="qc-opts">
+          <button class="qc-opt" data-val="ai">AI 虚拟数字人</button>
+          <button class="qc-opt" data-val="real">真人艺人</button>
+        </div>
+        <div class="qc-answer"></div>
+      </div>
+    </div>
+
+    <button class="quiz-submit" id="submitBtn" disabled>查看身份揭晓</button>
+
+    <div class="quiz-result" id="resultPanel">
+      <div class="result-box">
+        <div class="score" id="scoreText"></div>
+        <div class="score-lab">身份揭晓 · 公开资料整理</div>
+        <div class="result-list">
+          <div class="result-item">
+            <div class="badge ai">虚拟数字人</div>
+            <div class="rt"><b>阿喜 Angie</b>：超写实虚拟 KOL，由团队运营的原创数字人形象；花点时间官宣其为虚拟代言人，公开报道中还与兰蔻、奇瑞 OMODA、嘉人杂志等有过合作活动。</div>
+          </div>
+          <div class="result-item">
+            <div class="badge ai">虚拟数字人</div>
+            <div class="rt"><b>AYAYI</b>：2021 年 5 月出道的超写实数字人，先后与娇兰、欧莱雅、MAC、保时捷、BOSE、资生堂及 moody 等品牌合作，曾任天猫超级品牌日数字主理人；图为 moody × AYAYI 联名海报。</div>
+          </div>
+          <div class="result-item">
+            <div class="badge ai">虚拟数字人</div>
+            <div class="rt"><b>Ava</b>：京东推出的虚拟 IP 数字人，依托 JoyAI 大模型生成与驱动；2025 年与联想拯救者开展跨界营销，在剧情化场景中带出产品。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 结尾 ===== -->
+  <section class="ending reveal">
+    <div class="line"></div>
+    <blockquote>虚拟人物可以是创作出来的，<br>但广告中的商品体验和商业关系，<br>不能只靠创作出来。</blockquote>
+    <div class="foot">
+      正文案例依据：央视网、《北京日报》相关报道及文中援引的监管认定<br>
+      互动案例资料：新华网、腾讯新闻、36氪、中国青年网等公开报道整理<br>
+      融媒体新闻案例 · AI 商业化观察专题
+    </div>
+  </section>
+
+  <footer>
+    本页面为新闻案例可视化演示，人物与商品素材均来自公开报道资料<br>
+    广告真实性与授权关系，请以监管部门及剧方官方信息为准
+  </footer>
+</div>
+
+<script>
+(function(){
+  // 标准答案：三张卡片均为 AI 虚拟数字人
+  var answers = { "1":"ai", "2":"ai", "3":"ai" };
+  var userAns = {};
+  var cards = document.querySelectorAll('.quiz-card');
+
+  cards.forEach(function(card){
+    var id = card.getAttribute('data-card');
+    var opts = card.querySelectorAll('.qc-opt');
+    opts.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        opts.forEach(function(b){b.classList.remove('sel');});
+        btn.classList.add('sel');
+        userAns[id] = btn.getAttribute('data-val');
+        checkReady();
+      });
+    });
+  });
+
+  function checkReady(){
+    var ready = cards.length === Object.keys(userAns).length;
+    document.getElementById('submitBtn').disabled = !ready;
+  }
+
+  var explanations = {
+    "1":{ok:false, title:"答案：AI 虚拟数字人",
+      text:"阿喜（Angie）是超写实虚拟 KOL，由团队运营的原创数字人形象，并非真人艺人；花点时间官宣其为虚拟代言人，公开报道中还与兰蔻、奇瑞 OMODA、嘉人杂志等品牌有过合作活动。"},
+    "2":{ok:false, title:"答案：AI 虚拟数字人",
+      text:"AYAYI 是 2021 年 5 月出道的超写实数字人，先后与娇兰、欧莱雅、MAC、保时捷、BOSE、资生堂及 moody 等品牌合作，曾任天猫超级品牌日数字主理人；本图为 moody × AYAYI 联名海报。"},
+    "3":{ok:false, title:"答案：AI 虚拟数字人",
+      text:"Ava 是京东推出的虚拟 IP 数字人，依托 JoyAI 大模型生成与驱动；2025 年与联想拯救者开展跨界营销，在剧情化游戏场景中带出产品，并非真人出演。"}
+  };
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    var score = 0;
+    cards.forEach(function(card){
+      var id = card.getAttribute('data-card');
+      var exp = explanations[id];
+      var ansBox = card.querySelector('.qc-answer');
+      var correct = userAns[id] === answers[id];
+      if(correct){ score++; }
+      ansBox.className = 'qc-answer show ' + (correct ? 'ok' : 'no');
+      ansBox.innerHTML = '<div class="tagline">' + exp.title + '</div><div>' + exp.text + '</div>';
+    });
+    document.getElementById('scoreText').textContent = score + ' / ' + cards.length;
+    var panel = document.getElementById('resultPanel');
+    panel.classList.add('show');
+    panel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  // 滚动显现
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
